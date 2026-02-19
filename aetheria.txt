@@ -1,0 +1,9 @@
+#
+# Custom Aetheria
+# 
+# Add each Weenie Class ID (WCID) on its own line.
+#
+$
+# Add a number sign (#) to denote a line that is a comment
+# You may add as many blank lines as you wish
+# 
