@@ -25,6 +25,8 @@ public class PatchClass(BasicMod mod, string settingsName = "Settings.json") : B
             ModManager.Log($"CustomAetheria: Watching for weenie changes in:{ModDir}");
         }
 
+        ReloadAetheria();
+
         return base.OnWorldOpen();
     }
 
@@ -51,15 +53,14 @@ public class PatchClass(BasicMod mod, string settingsName = "Settings.json") : B
         {
             ModManager.Log($"CustomAetheria: {wcid} is an Aetheria! Congratulations.");
             __result = true;
-            //Return false to override
+
+            // Return false to override original function
             return false;
         }
 
-        //Return true to execute original
+        // Return true to execute original
         return true;
     }
-
-
 
     #endregion
 
@@ -70,7 +71,7 @@ public class PatchClass(BasicMod mod, string settingsName = "Settings.json") : B
     /// <param name="session"></param>
     /// <param name="parameters"></param>
     [CommandHandler("reload-aetheria-weenies", AccessLevel.Admin, CommandHandlerFlag.None, 0, "Forces a reload of the `aetheria.txt` file.")]
-    public void HandleReloadAetheriaWeenies(Session session, params string[] parameters)
+    public static void HandleReloadAetheriaWeenies(Session session, params string[] parameters)
     {
         ReloadAetheria();
     }
@@ -84,6 +85,7 @@ public class PatchClass(BasicMod mod, string settingsName = "Settings.json") : B
         if (!File.Exists(path))
         {
             ModManager.Log($"CustomAetheria: Could not find file: `{path}`.", ModManager.LogLevel.Error);
+            return;
         }
 
         foreach (var rawLine in File.ReadLines(path))
