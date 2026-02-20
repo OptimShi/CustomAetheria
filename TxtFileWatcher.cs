@@ -10,7 +10,7 @@ public class TxtFileWatcher
         _contentWatcher = new FileSystemWatcher
         {
             Path = directoryToWatch,
-            Filter = "aetheria.json", // Only watch our aetheria.json file
+            Filter = "aetheria.txt", // Only watch our aetheria.json file
             NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.FileName
         };
 

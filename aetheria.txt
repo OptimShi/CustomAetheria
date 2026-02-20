@@ -3,7 +3,31 @@
 # 
 # Add each Weenie Class ID (WCID) on its own line.
 #
-$
-# Add a number sign (#) to denote a line that is a comment
-# You may add as many blank lines as you wish
+# To define a custom Proc Rate, add value to the line after the WCID. 
+# ACE default is 0.01, or 1% per level of the Aetheria/Item
+# This is level * your proc rate. Value must be in decimal format. e.g. 5% = 0.05
 # 
+# To define a static/constant proc rate, add a third value, the term "static".
+# Static proc rates will not scale, or even require, levels
+#
+# Examples
+#
+# Helm (WCID 75), with a Custom Proc rate of 2% per level
+# 75 0.02
+#
+# Kite Shield (WCID 91), with a Static Proc rate of 10%
+# 91 0.10 static
+# 
+#
+# Add a number sign (#) at the start of a line to a that it is a comment
+# You may add as many blank lines as you wish between entries
+# 
+
+# Drudge Mask, will proc at the standard rate
+8149
+
+# Helm (WCID 75), with a Custom Proc rate of 2% per level
+75 0.02
+
+# Kite Shield (WCID 91), with a Static Proc rate of 10%
+91 0.10 static # You can add comments here, too
